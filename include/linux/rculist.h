@@ -437,7 +437,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
 ({ \
 	struct list_head *__ptr = (ptr); \
 	struct list_head *__next = READ_ONCE(__ptr->next); \
-	likely(__ptr != __next) ? list_entry_rcu(__next, type, member) : NULL; \
+	likely(__ptr != __next) ? list_entry(__next, type, member) : NULL; \
 })
 
 /**
@@ -457,8 +457,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
 	struct list_head *__head = (head); \
 	struct list_head *__ptr = (ptr); \
 	struct list_head *__next = READ_ONCE(__ptr->next); \
-	likely(__next != __head) ? list_entry_rcu(__next, type, \
-						  member) : NULL; \
+	likely(__next != __head) ? list_entry(__next, type, member) : NULL; \
 })
 
 /**
